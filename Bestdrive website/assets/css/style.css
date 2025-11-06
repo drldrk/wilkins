@@ -1,0 +1,1273 @@
+/**
+ * BestDrive Auto Care Service - Custom Styles
+ * Matching the vibrant orange-yellow, black, and white theme
+ */
+
+/* Color Variables - BestDrive Brand Colors - Matching Design */
+:root {
+    --bestdrive-primary: #FF8C00;      /* Vibrant orange-yellow from design */
+    --bestdrive-primary-dark: #E67E00;
+    --bestdrive-primary-light: #FFA500;
+    --bestdrive-input-bg: #FFF4E6;      /* Light orange-yellow for inputs */
+    --bestdrive-dark: #0A0A0A;          /* Deep black */
+    --bestdrive-dark-alt: #1A1A1A;      /* Slightly lighter black */
+    --bestdrive-dark-gradient-start: #1a1a1a;  /* Dark gray */
+    --bestdrive-dark-gradient-end: #0d0d1a;    /* Very dark purple-black */
+    --bestdrive-white: #FFFFFF;         /* Pure white */
+    --bestdrive-text: #E8E8E8;          /* Off-white text */
+    --bestdrive-text-muted: #999999;   /* Light gray for inactive text */
+    --bestdrive-text-dark: #333333;    /* Dark gray for headings on white */
+    --bestdrive-link: #6c5ce7;         /* Purple-blue for links */
+    --bestdrive-glow: rgba(255, 140, 0, 0.3); /* Orange glow effect */
+}
+
+/* Global Styles */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: #ffffff; /* White background */
+    color: #333333;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+body::before {
+    display: none; /* Remove gradient overlay for solid background */
+}
+
+body > * {
+    position: relative;
+    z-index: 1;
+}
+
+main {
+    flex: 1;
+}
+
+/* Navigation - Dark with Orange Accents */
+.navbar {
+    background-color: var(--bestdrive-dark) !important;
+    border-bottom: 2px solid var(--bestdrive-primary);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    padding: 1rem 0;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--bestdrive-white) !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.navbar-brand img.logo {
+    height: 42px;
+    width: auto;
+    display: block;
+}
+
+.navbar-brand:hover {
+    color: var(--bestdrive-primary) !important;
+    text-shadow: 0 0 10px var(--bestdrive-glow);
+}
+
+.navbar-brand i {
+    color: var(--bestdrive-primary);
+    margin-right: 8px;
+    font-size: 1.8rem;
+}
+
+.nav-link {
+    color: var(--bestdrive-text) !important;
+    font-weight: 500;
+    padding: 0.5rem 1rem !important;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.nav-link:hover {
+    color: var(--bestdrive-primary) !important;
+}
+
+.nav-link.active {
+    color: var(--bestdrive-primary) !important;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background-color: var(--bestdrive-primary);
+    transition: width 0.3s ease;
+    box-shadow: 0 0 10px var(--bestdrive-glow);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 80%;
+}
+
+/* Buttons - Orange-Yellow Theme */
+.btn-primary {
+    background-color: var(--bestdrive-primary);
+    border-color: var(--bestdrive-primary);
+    color: var(--bestdrive-dark);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 0.625rem 1.5rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 140, 0, 0.3);
+}
+
+.btn-primary:hover {
+    background-color: var(--bestdrive-primary-dark);
+    border-color: var(--bestdrive-primary-dark);
+    color: var(--bestdrive-white);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 140, 0, 0.5);
+}
+
+.btn-outline-primary {
+    border-color: var(--bestdrive-primary);
+    color: var(--bestdrive-primary);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 0.625rem 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--bestdrive-primary);
+    border-color: var(--bestdrive-primary);
+    color: var(--bestdrive-dark);
+    box-shadow: 0 4px 15px var(--bestdrive-glow);
+}
+
+.btn-outline-light {
+    border-color: var(--bestdrive-white);
+    color: var(--bestdrive-white);
+    background-color: transparent;
+    pointer-events: auto !important;
+    cursor: pointer;
+    text-decoration: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    font-size: 1rem;
+    line-height: 1.5;
+    border-width: 2px;
+    border-style: solid;
+}
+
+.btn-outline-light.btn-lg {
+    padding: 0.75rem 2rem;
+    font-size: 1.125rem;
+    line-height: 1.5;
+    min-height: 56px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-outline-light:hover,
+.btn-outline-light:focus {
+    background-color: var(--bestdrive-white);
+    border-color: var(--bestdrive-white);
+    color: var(--bestdrive-primary);
+    outline: 2px solid rgba(255, 255, 255, 0.5);
+    outline-offset: 2px;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+}
+
+.btn-outline-light:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(255, 255, 255, 0.2);
+}
+
+.btn-light {
+    background-color: var(--bestdrive-white);
+    border-color: var(--bestdrive-white);
+    color: var(--bestdrive-primary);
+    font-weight: 600;
+    pointer-events: auto !important;
+    cursor: pointer;
+    text-decoration: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    font-size: 1rem;
+    line-height: 1.5;
+    border-width: 2px;
+    border-style: solid;
+}
+
+.btn-light.btn-lg {
+    padding: 0.75rem 2rem;
+    font-size: 1.125rem;
+    line-height: 1.5;
+    min-height: 56px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-light:hover,
+.btn-light:focus {
+    background-color: rgba(255, 255, 255, 0.9);
+    border-color: rgba(255, 255, 255, 0.9);
+    color: var(--bestdrive-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+    outline: 2px solid rgba(255, 255, 255, 0.5);
+    outline-offset: 2px;
+}
+
+.btn-light:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(255, 255, 255, 0.2);
+}
+
+/* Hero Banner - Dynamic Orange-Yellow Gradient */
+.hero-banner {
+    position: relative;
+    width: 100%;
+}
+
+.hero-banner .bg-primary {
+    background: linear-gradient(135deg, var(--bestdrive-primary) 0%, var(--bestdrive-primary-dark) 100%) !important;
+    padding: 4rem 2rem;
+    border-radius: 10px;
+    box-shadow: 0 10px 40px rgba(255, 140, 0, 0.4);
+    position: relative;
+    overflow: visible;
+    isolation: isolate;
+}
+
+.hero-banner .bg-primary::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    animation: glow-pulse 3s ease-in-out infinite;
+    z-index: 1;
+    pointer-events: none;
+    touch-action: none;
+}
+
+.hero-banner .bg-primary .container {
+    position: relative;
+    z-index: 10;
+    isolation: isolate;
+}
+
+.hero-banner .bg-primary .container h1,
+.hero-banner .bg-primary .container p,
+.hero-banner .bg-primary .container .lead {
+    position: relative;
+    z-index: 11;
+    pointer-events: auto;
+}
+
+.hero-banner .bg-primary .container .d-flex {
+    position: relative;
+    z-index: 12;
+    pointer-events: auto;
+}
+
+.hero-banner .bg-primary .container a.btn {
+    position: relative;
+    z-index: 15;
+    pointer-events: auto !important;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    min-width: 200px;
+    white-space: nowrap;
+}
+
+.hero-banner .bg-primary .container a.btn.btn-lg {
+    min-width: 220px;
+    padding: 0.75rem 2rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    min-height: 56px;
+}
+
+.hero-banner .bg-primary .container a.btn:hover,
+.hero-banner .bg-primary .container a.btn:focus {
+    z-index: 16;
+    transform: translateY(-2px);
+    outline: 2px solid rgba(255, 255, 255, 0.5);
+    outline-offset: 2px;
+}
+
+.hero-banner .bg-primary .container a.btn:active {
+    transform: translateY(0);
+}
+
+/* Ensure buttons are always interactive and accessible */
+.hero-banner a.btn,
+.hero-banner a.btn * {
+    pointer-events: auto !important;
+    -webkit-tap-highlight-color: rgba(255, 255, 255, 0.3);
+    tap-highlight-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Prevent text selection on buttons for better UX */
+.hero-banner a.btn {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+/* Ensure buttons have consistent sizing */
+.hero-banner .bg-primary .container .d-flex a.btn {
+    flex: 0 0 auto;
+    width: auto;
+}
+
+/* Ensure proper touch targets on mobile */
+@media (max-width: 768px) {
+    .hero-banner .bg-primary .container a.btn.btn-lg {
+        min-height: 52px;
+        min-width: 200px;
+        padding: 0.75rem 1.75rem;
+        font-size: 1rem;
+    }
+    
+    .hero-banner .bg-primary .container .d-flex {
+        width: 100%;
+    }
+    
+    .hero-banner .bg-primary .container .d-flex a.btn {
+        width: 100%;
+        max-width: 280px;
+    }
+}
+
+/* Ensure buttons match each other in size */
+@media (min-width: 769px) {
+    .hero-banner .bg-primary .container .d-flex a.btn.btn-lg {
+        min-width: 220px;
+        width: auto;
+        flex: 0 0 auto;
+    }
+    
+    /* Force both buttons to be the same size */
+    .hero-banner .bg-primary .container .d-flex a.btn.btn-light.btn-lg,
+    .hero-banner .bg-primary .container .d-flex a.btn.btn-outline-light.btn-lg {
+        min-width: 220px;
+        padding: 0.75rem 2rem;
+        font-size: 1.125rem;
+        line-height: 1.5;
+        min-height: 56px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+    }
+}
+
+@keyframes glow-pulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.6; }
+}
+
+.hero-banner h1 {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.hero-banner .lead {
+    font-size: 1.25rem;
+    font-weight: 300;
+}
+
+/* Product Cards - Modern with Hover Effects */
+.product-card {
+    transition: all 0.3s ease;
+    background-color: var(--bestdrive-dark-alt);
+    border: 1px solid rgba(255, 140, 0, 0.2);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 30px rgba(255, 140, 0, 0.3);
+    border-color: var(--bestdrive-primary);
+}
+
+.product-card .card-img-top {
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover .card-img-top {
+    transform: scale(1.05);
+}
+
+.product-card .card-title {
+    color: var(--bestdrive-white);
+    font-weight: 600;
+}
+
+.product-card .text-primary {
+    color: var(--bestdrive-primary) !important;
+    font-weight: 700;
+    font-size: 1.25rem;
+}
+
+/* Badges */
+.badge {
+    padding: 0.4em 0.8em;
+    font-weight: 600;
+    border-radius: 4px;
+}
+
+.badge.bg-success {
+    background-color: #28a745 !important;
+}
+
+.badge.bg-danger {
+    background-color: var(--bestdrive-primary) !important;
+}
+
+.badge.bg-primary {
+    background-color: var(--bestdrive-primary) !important;
+}
+
+/* Footer - Dark with Orange Accents */
+footer {
+    background-color: var(--bestdrive-dark) !important;
+    border-top: 2px solid var(--bestdrive-primary);
+    margin-top: auto;
+    padding: 3rem 0 1.5rem !important;
+}
+
+footer h5 {
+    color: var(--bestdrive-white);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 1.5rem;
+    position: relative;
+    padding-bottom: 0.5rem;
+}
+
+footer h5::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 50px;
+    height: 3px;
+    background-color: var(--bestdrive-primary);
+    box-shadow: 0 0 10px var(--bestdrive-glow);
+}
+
+footer p {
+    color: var(--bestdrive-text-muted);
+    line-height: 1.8;
+}
+
+footer a {
+    color: var(--bestdrive-text);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+footer a:hover {
+    color: var(--bestdrive-primary);
+    transform: translateX(5px);
+    text-shadow: 0 0 8px var(--bestdrive-glow);
+}
+
+footer .text-light {
+    color: var(--bestdrive-text) !important;
+}
+
+footer hr {
+    border-color: rgba(255, 140, 0, 0.3);
+    margin: 2rem 0 1.5rem;
+}
+
+footer .text-center p {
+    color: var(--bestdrive-text-muted);
+    font-size: 0.9rem;
+}
+
+/* Cards - White Theme */
+.card {
+    background-color: #ffffff;
+    border: 1px solid rgba(255, 140, 0, 0.2);
+    border-radius: 8px;
+    color: #333333;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+    background-color: #333333;
+    border-bottom: 2px solid var(--bestdrive-primary);
+    color: #ffffff;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Forms */
+.form-control,
+.form-select {
+    background-color: #ffffff;
+    border: 1px solid rgba(255, 140, 0, 0.3);
+    color: #333333;
+    border-radius: 6px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: #ffffff;
+    border-color: var(--bestdrive-primary);
+    color: #333333;
+    box-shadow: 0 0 0 0.2rem rgba(255, 140, 0, 0.1);
+}
+
+.form-label {
+    font-weight: 600;
+    color: #333333;
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+    letter-spacing: 0.3px;
+    display: block;
+    clear: both;
+}
+
+.form-label.required::after {
+    content: ' *';
+    color: #dc3545;
+}
+
+/* Alerts */
+.alert {
+    border-radius: 8px;
+    border: none;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.alert-info {
+    background-color: rgba(255, 140, 0, 0.1);
+    color: var(--bestdrive-primary);
+    border-left: 4px solid var(--bestdrive-primary);
+}
+
+.alert-success {
+    background-color: rgba(40, 167, 69, 0.1);
+    color: #28a745;
+    border-left: 4px solid #28a745;
+}
+
+.alert-danger {
+    background-color: rgba(220, 53, 69, 0.1);
+    color: #dc3545;
+    border-left: 4px solid #dc3545;
+}
+
+/* Table Styles */
+.table {
+    color: #333333;
+}
+
+.table-dark {
+    background-color: #f5f5f5 !important;
+}
+
+.table thead th {
+    border-bottom: 2px solid var(--bestdrive-primary);
+    color: #333333;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background-color: #f8f9fa;
+}
+
+.table tbody tr {
+    background-color: #ffffff;
+}
+
+.table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+/* Cart Table */
+.table img {
+    max-width: 80px;
+    max-height: 80px;
+    border-radius: 4px;
+    border: 2px solid rgba(255, 140, 0, 0.3);
+}
+
+/* Loading States */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* Button Hover Effects */
+.btn {
+    transition: all 0.3s ease;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+/* Responsive Images */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Utility Classes */
+.text-small {
+    font-size: 0.875rem;
+}
+
+.text-primary {
+    color: var(--bestdrive-primary) !important;
+}
+
+.bg-primary {
+    background-color: var(--bestdrive-primary) !important;
+}
+
+/* Cart Icon Badge */
+.navbar .nav-link {
+    position: relative;
+}
+
+.navbar .badge {
+    position: relative;
+    top: -2px;
+    background-color: var(--bestdrive-primary) !important;
+    box-shadow: 0 0 10px var(--bestdrive-glow);
+    color: var(--bestdrive-dark) !important;
+    font-weight: 700;
+}
+
+/* Page Headings */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+}
+
+h1 {
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Section Headings - White background sections */
+section.featured-products h2,
+section.promotions h2 {
+    color: var(--bestdrive-text-dark);
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 3px solid var(--bestdrive-primary);
+    display: inline-block;
+    position: relative;
+}
+
+/* Dark background section headings */
+section h2 {
+    color: var(--bestdrive-white);
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 3px solid var(--bestdrive-primary);
+    display: inline-block;
+    position: relative;
+}
+
+section h2::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 100px;
+    height: 3px;
+    background-color: var(--bestdrive-primary);
+    box-shadow: 0 0 15px var(--bestdrive-glow);
+}
+
+/* Links */
+a {
+    color: var(--bestdrive-link);
+    transition: all 0.3s ease;
+}
+
+a:hover {
+    color: var(--bestdrive-primary);
+    text-shadow: 0 0 8px var(--bestdrive-glow);
+}
+
+/* Pagination */
+.pagination .page-link {
+    background-color: #ffffff;
+    border-color: rgba(255, 140, 0, 0.3);
+    color: #333333;
+}
+
+.pagination .page-link:hover {
+    background-color: var(--bestdrive-primary);
+    border-color: var(--bestdrive-primary);
+    color: #ffffff;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--bestdrive-primary);
+    border-color: var(--bestdrive-primary);
+    color: var(--bestdrive-dark);
+    box-shadow: 0 0 15px var(--bestdrive-glow);
+}
+
+/* Container Adjustments */
+.container {
+    background-color: transparent;
+}
+
+main.container {
+    background-color: transparent;
+}
+
+/* Cards on dark background */
+.card {
+    background-color: white;
+    color: #333;
+}
+
+.card-header.bg-primary {
+    background-color: var(--bestdrive-primary) !important;
+}
+
+/* Appointment Page Styling */
+.appointment-header {
+    margin-bottom: 2.5rem;
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.appointment-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--bestdrive-text-dark);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.appointment-subtitle {
+    font-size: 1.1rem;
+    color: #666;
+}
+
+.mechanic-section {
+    margin-bottom: 2.5rem;
+}
+
+.section-header {
+    font-size: 1.2rem;
+    color: #333333;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.mechanic-card {
+    background: var(--bestdrive-primary);
+    border-radius: 12px;
+    padding: 1.5rem;
+    color: white;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.mechanic-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(255, 140, 0, 0.4);
+}
+
+.mechanic-card.selected {
+    border: 3px solid white;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+.mechanic-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    overflow: hidden;
+    border: 3px solid white;
+}
+
+.mechanic-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.mechanic-name {
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+.mechanic-specialty {
+    text-align: center;
+    font-size: 0.9rem;
+    margin-bottom: 0.75rem;
+    opacity: 0.95;
+}
+
+.mechanic-exp {
+    text-align: center;
+    font-size: 0.85rem;
+    margin-bottom: 0.75rem;
+}
+
+.mechanic-rating {
+    display: flex;
+    justify-content: center;
+    gap: 0.25rem;
+    margin-bottom: 0.75rem;
+}
+
+.mechanic-rating i {
+    color: var(--bestdrive-primary-dark);
+    font-size: 1rem;
+}
+
+.availability-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #28a745;
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.appointment-summary {
+    background: white;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.summary-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #333333;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.5px;
+}
+
+.summary-field {
+    background: #f5f5f5;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.summary-field i {
+    font-size: 1.3rem;
+    color: var(--bestdrive-primary);
+}
+
+.summary-field-content {
+    flex: 1;
+}
+
+.summary-field-label {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+
+.summary-field-value {
+    font-weight: 600;
+    color: var(--bestdrive-text-dark);
+}
+
+.summary-btn {
+    width: 100%;
+    padding: 1rem;
+    background: var(--bestdrive-primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.summary-btn:hover {
+    background: var(--bestdrive-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 140, 0, 0.4);
+}
+
+.service-details-form {
+    background: white;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 2rem;
+}
+
+.form-field-icon {
+    position: relative;
+}
+
+.form-field-icon i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999;
+    z-index: 10;
+}
+
+.form-field-icon input,
+.form-field-icon select,
+.form-field-icon textarea {
+    padding-left: 45px;
+}
+
+.service-details-form label,
+.service-details-form .form-label {
+    font-weight: 600;
+    color: #333333;
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+    letter-spacing: 0.3px;
+    display: block;
+    clear: both;
+}
+
+.service-details-form .form-control,
+.service-details-form .form-select {
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 0.875rem;
+    background: white;
+}
+
+.service-details-form .form-control:focus,
+.service-details-form .form-select:focus {
+    border-color: var(--bestdrive-primary);
+    box-shadow: 0 0 0 0.2rem rgba(255, 140, 0, 0.1);
+}
+
+/* Promotions Section */
+.promotions .alert-info {
+    background: linear-gradient(135deg, rgba(255, 140, 0, 0.1) 0%, rgba(255, 140, 0, 0.05) 100%);
+    border: 2px solid var(--bestdrive-primary);
+}
+
+/* Social Icons */
+.social-icon {
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+.social-icon:hover {
+    color: var(--bestdrive-primary) !important;
+    transform: translateY(-3px) scale(1.1);
+    text-shadow: 0 0 10px var(--bestdrive-glow);
+}
+
+/* Shop Page Styling */
+.shop-header {
+    margin-bottom: 2rem;
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.shop-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--bestdrive-text-dark);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.shop-subtitle {
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 1.5rem;
+}
+
+.shop-search-filter {
+    margin-bottom: 2rem;
+}
+
+.search-wrapper,
+.filter-wrapper {
+    position: relative;
+}
+
+.search-wrapper i,
+.filter-wrapper i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999;
+    z-index: 10;
+}
+
+.shop-search {
+    padding-left: 45px;
+    border-radius: 8px;
+    border: 2px solid rgba(255, 140, 0, 0.2);
+    background: rgba(255, 255, 255, 0.95);
+    height: 50px;
+    color: #333;
+}
+
+.shop-filter {
+    padding-left: 45px;
+    border-radius: 8px;
+    border: 2px solid var(--bestdrive-primary);
+    background: rgba(255, 255, 255, 0.95);
+    height: 50px;
+    min-width: 200px;
+    color: #333;
+}
+
+/* New Product Card Design */
+.product-card-new {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card-new:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.product-image {
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+    background: #f5f5f5;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.product-card-new:hover .product-image img {
+    transform: scale(1.05);
+}
+
+.product-info {
+    background: var(--bestdrive-primary);
+    padding: 1.5rem;
+    color: white;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-category {
+    display: inline-block;
+    background: rgba(0, 0, 0, 0.2);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.75rem;
+}
+
+.product-title {
+    color: white;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+}
+
+.product-description {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    line-height: 1.5;
+}
+
+.product-specs {
+    margin-bottom: 1rem;
+    flex: 1;
+}
+
+.spec-item {
+    font-size: 0.85rem;
+    margin-bottom: 0.5rem;
+    color: rgba(255, 255, 255, 0.95);
+}
+
+.spec-item strong {
+    font-weight: 600;
+    margin-right: 0.5rem;
+}
+
+.product-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.product-price {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: white;
+}
+
+.add-cart-btn {
+    background: white;
+    color: var(--bestdrive-primary);
+    border: none;
+    padding: 0.625rem 1.25rem;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-width: 140px;
+    text-align: center;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.add-cart-btn:hover {
+    background: rgba(255, 255, 255, 0.9);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.add-cart-btn:disabled {
+    background-color: #ccc;
+    color: #666;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.add-cart-btn i {
+    font-size: 1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero-banner .bg-primary {
+        padding: 2.5rem 1.5rem;
+    }
+    
+    .hero-banner h1 {
+        font-size: 2rem;
+    }
+    
+    .hero-banner .bg-primary .container .d-flex {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem !important;
+        width: 100%;
+    }
+    
+    .hero-banner .bg-primary .container a.btn.btn-lg {
+        width: 100%;
+        max-width: 280px;
+        min-width: 200px;
+        min-height: 52px;
+    }
+    
+    footer {
+        text-align: center;
+    }
+    
+    footer h5::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    
+    .shop-title {
+        font-size: 1.8rem;
+    }
+    
+    .shop-search-filter {
+        flex-direction: column;
+    }
+    
+    .shop-filter {
+        min-width: 100%;
+    }
+}
